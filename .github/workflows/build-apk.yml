@@ -44,6 +44,13 @@ jobs:
               p2.write_text(t, encoding="utf-8")
           EOF
 
+      - name: Clean invalid raw resource files
+        run: |
+          rm -f android/app/src/main/res/raw/README_ADHAN.txt
+          if [ -d android/app/src/main/res/raw ]; then
+            find android/app/src/main/res/raw -maxdepth 1 -type f ! -regex '.*/[a-z0-9_]+\.[a-z0-9_]+' -delete
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
