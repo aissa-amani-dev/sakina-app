@@ -51,6 +51,20 @@ jobs:
             find android/app/src/main/res/raw -maxdepth 1 -type f ! -regex '.*/[a-z0-9_]+\.[a-z0-9_]+' -delete
           fi
 
+      - name: Bump compileSdk to 36
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          for name in ("android/app/build.gradle", "android/app/build.gradle.kts"):
+              p = Path(name)
+              if p.exists():
+                  t = p.read_text(encoding="utf-8")
+                  t = re.sub(r"compileSdk\s*=?\s*(3[0-5]|flutter\.compileSdkVersion)", "compileSdk = 36", t)
+                  t = re.sub(r"targetSdk\s*=?\s*(3[0-5]|flutter\.targetSdkVersion)", "targetSdk = 36", t)
+                  p.write_text(t, encoding="utf-8")
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
