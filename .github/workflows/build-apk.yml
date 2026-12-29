@@ -40,7 +40,7 @@ jobs:
           p2 = Path("android/gradle/wrapper/gradle-wrapper.properties")
           if p2.exists():
               t = p2.read_text(encoding="utf-8")
-              t = re.sub(r"gradle-[0-9.]+-(all|bin)\.zip", r"gradle-8.13-\1.zip", t)
+              t = re.sub(r"gradle-[0-9.]+-(all|bin)\.zip", r"gradle-9.3.1-\1.zip", t)
               p2.write_text(t, encoding="utf-8")
           EOF
 
