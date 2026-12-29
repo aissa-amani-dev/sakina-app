@@ -1,0 +1,64 @@
+name: sakina_app
+description: "سكينة (Sakina) - تطبيق إسلامي شامل يركز على الخصوصية: مواقيت الصلاة، الأذان، القرآن الكريم، القبلة، المسبحة، الأذكار، والمتابعة اليومية."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+
+  # التخزين المحلي (SQLite كما أوصى التقرير)
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+
+  # الإشعارات المحلية المجدولة للأذان (لعدة أيام دون إنترنت)
+  flutter_local_notifications: ^17.2.3
+  timezone: ^0.9.4
+
+  # الموقع والبوصلة (الموقع يبقى على الجهاز فقط)
+  geolocator: ^13.0.1
+  flutter_compass: ^0.8.1
+
+  # الصوتيات والتلاوات + روابط خارجية ومشاركة
+  just_audio: ^0.9.42
+  share_plus: ^10.0.2
+  url_launcher: ^6.3.1
+
+  # اختيارية عند التوسّع:
+  # adhan: ^2.0.0+1           # بديل مباشر لمحرك الحساب الفلكي المدمج
+  # flutter_map: ^7.0.2       # لخرائط OpenStreetMap التفاعلية للقبلة
+  # latlong2: ^0.9.1          # مرافقة لـ flutter_map
+  # supabase_flutter: ^2.8.0  # لتفعيل خادم المجتمع اختيارياً
+  # home_widget: ^0.7.0       # لربط أداة الشاشة الرئيسية (Widget) على Android
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/quran/
+    - assets/adhkar/
+    - assets/audio/
+    - assets/images/
+
+  # يمكنك إضافة خطوط عربية محلية (مثل Cairo للواجهة و Amiri للمصحف) هنا لاحقاً:
+  # fonts:
+  #   - family: Cairo
+  #     fonts:
+  #       - asset: assets/fonts/Cairo-Regular.ttf
+  #       - asset: assets/fonts/Cairo-Bold.ttf
+  #         weight: 700
+  #   - family: AmiriQuran
+  #     fonts:
+  #       - asset: assets/fonts/Amiri-Regular.ttf

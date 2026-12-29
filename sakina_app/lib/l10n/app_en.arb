@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appName": "Sakina",
+  "navToday": "Today",
+  "navPrayers": "Prayers",
+  "navQuran": "Quran",
+  "navCommunity": "Community",
+  "navMore": "More",
+  "markAllPrayed": "Mark all prayers as prayed",
+  "facingMakkah": "You are now facing Makkah",
+  "madeDuaForYou": "Made dua for you"
+}
