@@ -68,6 +68,18 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Fix CardTheme for Flutter 3.50+
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          for p in Path("lib").rglob("*.dart"):
+              t = p.read_text(encoding="utf-8")
+              t2 = re.sub(r"(?<!Data)\bCardTheme\(", "CardThemeData(", t)
+              if t2 != t:
+                  p.write_text(t2, encoding="utf-8")
+          EOF
+
       - name: Build release APK
         run: flutter build apk --release
 
