@@ -1,0 +1,35 @@
+name: Build Sakina APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sakina_app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Generate Android files if missing
+        run: |
+          if [ ! -f android/gradlew ]; then
+            flutter create . --platforms=android --org com.sakina --project-name sakina_app
+          fi
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sakina-release-apk
+          path: sakina_app/build/app/outputs/flutter-apk/app-release.apk
