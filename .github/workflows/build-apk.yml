@@ -22,6 +22,23 @@ jobs:
             flutter create . --platforms=android --org com.sakina --project-name sakina_app
           fi
 
+      - name: Update AGP version for Flutter compatibility
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          p = Path("android/settings.gradle")
+          if p.exists():
+              text = p.read_text(encoding="utf-8")
+              text = text.replace("8.5.2", "9.1.1")
+              p.write_text(text, encoding="utf-8")
+          p2 = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          if p2.exists():
+              t = p2.read_text(encoding="utf-8")
+              t = re.sub(r"gradle-[0-9.]+-(all|bin)\.zip", r"gradle-8.13-\1.zip", t)
+              p2.write_text(t, encoding="utf-8")
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
